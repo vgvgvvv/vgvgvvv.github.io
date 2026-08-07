@@ -49,6 +49,14 @@ collections:
     output: true
     permalink: /:title/
 
+# Sass 配置
+sass:
+  sass_dir: _sass
+  # @import 在 Dart Sass 中已废弃，但 GitHub Pages 自带的构建器仍在用 libsass，
+  # 不支持 @use，因此保留 @import 并屏蔽该废弃警告。
+  silence_deprecations:
+    - import
+
 # Kramdown 配置
 kramdown:
   input: GFM
