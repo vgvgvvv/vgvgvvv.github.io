@@ -1,0 +1,22 @@
+---
+layout: default
+---
+<article class="post" itemscope itemtype="http://schema.org/BlogPosting">
+    <header class="post-header">
+        <h1 class="post-title" itemprop="name headline">{{ page.title }}</h1>
+        <p class="post-meta">
+            <time datetime="{{ page.date | date_to_xmlschema }}" itemprop="datePublished">
+                {{ page.date | date: "%Y年%m月%d日" }}
+            </time>
+            {% if page.categories.size > 0 %}
+                • 分类: {% for cat in page.categories %}<a href="{{ '/category/' | append: cat | relative_url }}">{{ cat }}</a>{% unless forloop.last %}, {% endunless %}{% endfor %}
+            {% endif %}
+            {% if page.tags.size > 0 %}
+                • 标签: {% for tag in page.tags %}<span class="tag">{{ tag }}</span>{% unless forloop.last %} {% endunless %}{% endfor %}
+            {% endif %}
+        </p>
+    </header>
+    <div class="post-content" itemprop="articleBody">
+        {{ content }}
+    </div>
+</article>

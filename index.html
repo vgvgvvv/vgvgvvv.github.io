@@ -1,0 +1,52 @@
+---
+layout: default
+title: 首页
+---
+<div class="home">
+    <h1 class="page-heading">最新文章</h1>
+    {% if paginator %}
+        <ul class="post-list">
+        {% for post in paginator.posts %}
+            <li>
+                <h2>
+                    <a class="post-link" href="{{ post.url | relative_url }}">{{ post.title | escape }}</a>
+                </h2>
+                <span class="post-meta">{{ post.date | date: "%Y年%m月%d日" }}</span>
+                {% if post.excerpt %}
+                    <div class="post-excerpt">{{ post.excerpt | strip_html | truncatewords: 50 }}</div>
+                {% endif %}
+            </li>
+        {% endfor %}
+        </ul>
+
+        {% if paginator.total_pages > 1 %}
+        <div class="pagination">
+            {% if paginator.previous_page %}
+                <a href="{{ paginator.previous_page_path | relative_url }}">&laquo; 上一页</a>
+            {% else %}
+                <span class="disabled">&laquo; 上一页</span>
+            {% endif %}
+            <span class="page-number">第 {{ paginator.page }} / {{ paginator.total_pages }} 页</span>
+            {% if paginator.next_page %}
+                <a href="{{ paginator.next_page_path | relative_url }}">下一页 &raquo;</a>
+            {% else %}
+                <span class="disabled">下一页 &raquo;</span>
+            {% endif %}
+        </div>
+        {% endif %}
+    {% else %}
+        <ul class="post-list">
+        {% for post in site.posts limit: 10 %}
+            <li>
+                <h2>
+                    <a class="post-link" href="{{ post.url | relative_url }}">{{ post.title | escape }}</a>
+                </h2>
+                <span class="post-meta">{{ post.date | date: "%Y年%m月%d日" }}</span>
+                {% if post.excerpt %}
+                    <div class="post-excerpt">{{ post.excerpt | strip_html | truncatewords: 50 }}</div>
+                {% endif %}
+            </li>
+        {% endfor %}
+        </ul>
+    {% endif %}
+</div>
